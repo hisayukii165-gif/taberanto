@@ -1,4 +1,5 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
+import { initAds, fillAdSlots } from "/ads.js";
 
 const $ = (id) => document.getElementById(id);
 const pad = (n) => String(n).padStart(2, "0");
@@ -46,6 +47,7 @@ function show(view) {
   $("login").hidden = view !== "login";
   $("resetForm").hidden = view !== "reset";
   $("app").hidden = view !== "app";
+  $("intro").hidden = view === "app";
   $("todayBox").hidden = view !== "app";
   $("logout").hidden = view !== "app";
 }
@@ -299,11 +301,12 @@ $("form").addEventListener("submit", async (e) => {
 });
 
 /* ---------- 起動 ---------- */
-function startApp() { show("app"); loadItems(); }
+function startApp() { show("app"); fillAdSlots(); loadItems(); }
 
 (async () => {
   let cfg;
   try { cfg = await (await fetch("/api/config")).json(); } catch (_) { cfg = {}; }
+  await initAds(cfg);
   if (!cfg.ready) { $("boot").textContent = "準備中です（サーバーの設定がまだ終わっていません）。"; return; }
   sb = createClient(cfg.supabaseUrl, cfg.supabaseKey);
   let recovering = /type=recovery/.test(location.hash);

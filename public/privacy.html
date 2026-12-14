@@ -8,8 +8,8 @@
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<div class="wrap" style="padding-top:24px">
-<h1 style="color:var(--red)">プライバシーポリシー</h1>
+<div class="wrap page">
+<h1>プライバシーポリシー</h1>
 <p>「たべらんと」（以下、本サービス）は、利用者の情報を次のとおり取り扱います。</p>
 <h2>集める情報</h2>
 <ul>
@@ -24,13 +24,28 @@
 <h2>保存先と外部サービス</h2>
 <p>記録と写真は Supabase に保存され、本人だけが見られる設定にしています。サイトの配信には Netlify、カロリー推定には Anthropic の API を使います。</p>
 <h2>広告について</h2>
-<p>今後、Google などの第三者配信の広告サービスを利用する場合があります。その際は Cookie を使って広告が配信されることがあり、本ポリシーを更新してお知らせします。</p>
+<p>本サービスでは、第三者配信の広告サービス「Google アドセンス」を利用しています。</p>
+<ul>
+<li>Google などの第三者配信事業者は、Cookie を使用して、利用者が本サービスや他のウェブサイトに過去にアクセスした際の情報に基づいて広告を配信します。</li>
+<li>Google は広告 Cookie を使用することにより、利用者が本サービスや他のサイトにアクセスした際の情報に基づいて、Google やそのパートナーが適切な広告を表示できるようにしています。</li>
+<li>利用者は、<a href="https://adssettings.google.com/" rel="noopener">Google の広告設定</a>でパーソナライズ広告を無効にできます。また、<a href="https://www.aboutads.info/" rel="noopener">www.aboutads.info</a> にアクセスすれば、第三者配信事業者の Cookie を無効にできます。</li>
+<li>Google による情報の取り扱いについては、<a href="https://policies.google.com/technologies/partner-sites?hl=ja" rel="noopener">Google のポリシーと規約</a>をご覧ください。</li>
+</ul>
+<p>なお、利用者が記録した料理の写真・カロリー・お店・場所・コメントなどの記録内容を、広告のために第三者へ提供することはありません。</p>
+
+<h2>お問い合わせフォーム</h2>
+<p><a href="/about.html">お問い合わせフォーム</a>に入力されたお名前・メールアドレス・内容は、お返事とサービス改善のためだけに使います。フォームの受付には Netlify のフォーム機能を使います。</p>
+
+<h2>アクセス解析・Cookie</h2>
+<p>ログイン状態の保持のため、ブラウザの保存領域（Cookie やローカルストレージ）を使います。ブラウザの設定で無効にできますが、その場合ログインできないことがあります。</p>
+
 <h2>削除</h2>
-<p>記録はアプリ内の「削除」でいつでも消せます。アカウントごと削除したい場合は運営者までご連絡ください。</p>
+<p>記録はアプリ内の「削除」でいつでも消せます。アカウントごと削除したい場合は<a href="/about.html">お問い合わせフォーム</a>からご連絡ください。</p>
 <h2>改定</h2>
 <p>本ポリシーは必要に応じて変更することがあります。</p>
-<p class="status">制定日：2026年12月14日</p>
+<p class="status">制定日：2026年12月14日／改定日：2026年12月14日（広告・お問い合わせについて追記）</p>
 <p><a href="/" style="color:var(--red)">← たべらんとに戻る</a></p>
 </div>
+<script type="module">import { initAds } from "/ads.js"; initAds();</script>
 </body>
 </html>

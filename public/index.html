@@ -53,6 +53,31 @@
 <p class="status" id="resetMsg" role="status"></p>
 </form>
 
+<!-- はじめての人向けの紹介（ログイン前に表示） -->
+<section class="panel intro" id="intro">
+<h2>たべらんとってなに？</h2>
+<p>「たべらんと」は、料理の写真を撮るだけで <b>AI が料理名とカロリーの目安</b> を出してくれる食事日記です。外食したお店の名前・場所・日時・感想も一緒に残せるので、「何をどれくらい食べたか」と「あのお店おいしかったな」を、まとめて見返せます。</p>
+<div class="feat">
+<div><b>📷 写真でカロリー</b>撮った写真から、AI が料理名と推定カロリー、主な内訳を出します。数字はあとから直せます。</div>
+<div><b>📍 お店と場所も記録</b>写真の位置情報や「今いる場所」から、どこで食べたかを残せます。</div>
+<div><b>🔎 あとから探せる</b>料理名・お店・コメントのキーワードや日付で、過去の記録をすぐ探せます。</div>
+<div><b>📱 アプリのように</b>スマホのホーム画面に追加すると、アプリと同じように使えます。インストールは不要です。</div>
+</div>
+<h2>使い方</h2>
+<ol>
+<li>下の「はじめて登録」からメールアドレスで登録します（無料）。</li>
+<li>「写真を撮る・選ぶ」で料理の写真を撮ります。</li>
+<li>AI の推定を確認し、必要ならお店の名前やコメントを書いて「記録する」。</li>
+<li>今日の合計カロリーが画面の上に表示されます。</li>
+</ol>
+<p>くわしくは <a href="/guide.html">使い方とカロリーの目安</a> をご覧ください。</p>
+<h2>よくある質問</h2>
+<details><summary>料金はかかりますか？</summary><p>無料で使えます。運営のため、画面に広告が表示されることがあります。</p></details>
+<details><summary>記録はほかの人に見られますか？</summary><p>見られません。記録と写真は、ログインした本人だけが見られる設定で保存しています。</p></details>
+<details><summary>カロリーは正確ですか？</summary><p>写真からの推定なので、量や味付けによって実際とずれることがあります。日々の目安としてお使いください。</p></details>
+</section>
+<div class="ad-slot" hidden></div>
+
 <!-- アプリ本体 -->
 <main id="app" hidden>
 <label class="shoot" id="shootBtn">写真を撮る・選ぶ<input type="file" id="file" accept="image/*" aria-label="料理の写真を撮る、または選ぶ"></label>
@@ -89,10 +114,12 @@
 <p class="status" id="count"></p>
 </section>
 <div id="list"></div>
+<div class="ad-slot" hidden></div>
 <div class="btns" style="justify-content:center"><button type="button" class="ghost" id="logout" hidden>ログアウト</button></div>
 </main>
 
-<p class="note">カロリーはAIによる写真からの推定です。目安としてお使いください。<br><a href="/privacy.html">プライバシーポリシー</a></p>
+<div class="note"><p style="margin:0">カロリーはAIによる写真からの推定です。目安としてお使いください。</p>
+<nav class="foot" aria-label="サイトの案内"><a href="/guide.html">使い方とカロリーの目安</a><a href="/about.html">運営者情報・お問い合わせ</a><a href="/privacy.html">プライバシーポリシー</a></nav></div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/lite.umd.js"></script>

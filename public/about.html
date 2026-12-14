@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>運営者情報・お問い合わせ｜たべらんと</title>
+<meta name="description" content="たべらんとの運営者情報とお問い合わせ窓口です。">
+<meta name="theme-color" content="#f7c6cf">
+<link rel="icon" href="/icons/favicon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap page">
+<p><a href="/">← たべらんとに戻る</a></p>
+<h1>運営者情報・お問い合わせ</h1>
+<h2>サイトについて</h2>
+<table class="kc">
+<tbody>
+<tr><td>サイト名</td><td>たべらんと</td></tr>
+<tr><td>URL</td><td>https://taberanto.netlify.app</td></tr>
+<tr><td>運営者</td><td>たべらんと運営者（個人）</td></tr>
+<tr><td>内容</td><td>写真でカロリーを記録する食事日記</td></tr>
+</tbody>
+</table>
+<p>「たべらんと」は、毎日のごはんと外食の思い出を気軽に残せるように、個人で作っている無料の Web アプリです。運営費の一部をまかなうため、ページに広告を表示することがあります。</p>
+
+<h2>お問い合わせ</h2>
+<p>ご意見・不具合のご報告・アカウント削除のご依頼などは、下のフォームからお送りください。返信が必要な場合はメールアドレスをご記入ください。</p>
+<form name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company" class="panel">
+<input type="hidden" name="form-name" value="contact">
+<p hidden><label>この欄は空のままにしてください <input name="company"></label></p>
+<label for="cname">お名前（ニックネーム可）</label>
+<input id="cname" name="name" autocomplete="nickname">
+<label for="cmail">メールアドレス（返信が必要な場合）</label>
+<input id="cmail" name="email" type="email" autocomplete="email">
+<label for="cmsg">お問い合わせ内容</label>
+<textarea id="cmsg" name="message" required></textarea>
+<button class="pri" type="submit">送信する</button>
+</form>
+<p class="status">いただいた内容は、お返事と改善のためだけに使います（<a href="/privacy.html">プライバシーポリシー</a>）。</p>
+
+<h2>免責事項</h2>
+<p>本サービスで表示されるカロリーや料理名は AI による推定で、正確さを保証するものではありません。本サービスの利用によって生じた損害について、運営者は責任を負いかねます。掲載している外部サイトへのリンク先の内容についても、責任を負いません。</p>
+<div class="note"><nav class="foot" aria-label="サイトの案内"><a href="/">たべらんと トップ</a><a href="/guide.html">使い方とカロリーの目安</a><a href="/about.html">運営者情報・お問い合わせ</a><a href="/privacy.html">プライバシーポリシー</a></nav></div>
+</div>
+<script type="module">import { initAds } from "/ads.js"; initAds();</script>
+</body>
+</html>
