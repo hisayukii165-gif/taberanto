@@ -1,0 +1,12 @@
+{
+  "name": "taberanto",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "たべらんと：料理の写真からカロリーを推定して記録する食事日記",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "zod": "^4.6.7"
+  }
+}
