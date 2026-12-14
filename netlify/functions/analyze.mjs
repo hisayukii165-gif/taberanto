@@ -38,10 +38,14 @@ async function checkAndCountUsage(token, userId) {
   const base = `${supabaseUrl()}/rest/v1/ai_usage`;
   const headers = { Authorization: `Bearer ${token}`, apikey: supabaseKey(), "Content-Type": "application/json" };
   const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
-  const countRes = await fetch(`${base}?select=id&user_id=eq.${userId}&created_at=gte.${encodeURIComponent(since)}`, {
-    headers: { ...headers, Prefer: "count=exact", Range: "0-0" },
+  const countRes = await fetch(`${base}?select=id&user_id=eq.${userId}&created_at=gte.${encodeURIComponent(since)}&limit=1`, {
+    headers: { ...headers, Prefer: "count=exact" },
   });
-  if (!countRes.ok) throw new Error("usage table not ready");
+  if (!countRes.ok) {
+    const detail = await countRes.text().catch(() => "");
+    console.error("ai_usage check failed", countRes.status, detail);
+    throw new Error(`${countRes.status} ${detail}`.slice(0, 120));
+  }
   const total = Number((countRes.headers.get("content-range") || "").split("/")[1] || 0);
   if (total >= DAILY_LIMIT) return false;
   await fetch(base, { method: "POST", headers, body: JSON.stringify({ user_id: userId }) });
@@ -67,8 +71,8 @@ export default async (req) => {
     if (!(await checkAndCountUsage(token, user.id))) {
       return json({ error: `AI推定は1日${DAILY_LIMIT}回までです。明日また使えます。` }, 429);
     }
-  } catch {
-    return json({ error: "データベースの準備ができていません（setup.sql を実行してください）" }, 503);
+  } catch (err) {
+    return json({ error: `データベースの準備ができていません（setup.sql を実行してください）：${err.message}`, code: "db" }, 503);
   }
 
   const lat = Number(body.lat), lng = Number(body.lng);

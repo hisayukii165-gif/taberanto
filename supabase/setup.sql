@@ -41,7 +41,15 @@ create policy "ai_usage: read own" on public.ai_usage for select to authenticate
 drop policy if exists "ai_usage: add own" on public.ai_usage;
 create policy "ai_usage: add own" on public.ai_usage for insert to authenticated with check (auth.uid() = user_id);
 
--- 3) 写真の置き場（非公開。本人だけが見られる）
+-- 3) アプリ（ログイン中の人）からテーブルを使えるようにする
+--    2026年以降の新しい Supabase プロジェクトでは、新しいテーブルは自動で公開されないため明示的に許可する。
+--    読み書きできるのは上の行レベルセキュリティで「本人の行」だけ。
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.meals to authenticated;
+grant select, insert on public.ai_usage to authenticated;
+notify pgrst, 'reload schema';
+
+-- 4) 写真の置き場（非公開。本人だけが見られる）
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('photos', 'photos', false, 5242880, array['image/jpeg','image/png','image/webp'])
 on conflict (id) do nothing;
