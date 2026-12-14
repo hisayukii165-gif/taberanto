@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>たべらんと｜写真でカロリー記録</title>
+<meta name="description" content="料理の写真を撮るだけで、AIが料理名と推定カロリーを出してくれる食事日記。お店・場所・コメントも一緒に残せます。">
+<meta name="theme-color" content="#f7c6cf">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/favicon.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="たべらんと">
+<meta property="og:title" content="たべらんと">
+<meta property="og:description" content="料理の写真からカロリーを推定して記録する食事日記">
+<meta property="og:image" content="/icons/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><img src="/icons/logo.jpg" alt="たべらんとのロゴ"><div><h1>たべらんと</h1>
+<div class="today" id="todayBox" hidden>今日の合計 <b id="todayK">0</b> kcal</div></div></div>
+</div></header>
+
+<div class="wrap">
+<p class="status" id="boot"><span class="spin"></span>読み込み中…</p>
+
+<!-- ログイン -->
+<section class="panel login" id="login" hidden>
+<div class="tabs" role="tablist">
+<button type="button" class="ghost" role="tab" id="tabIn" aria-selected="true">ログイン</button>
+<button type="button" class="ghost" role="tab" id="tabUp" aria-selected="false">はじめて登録</button>
+</div>
+<form id="authForm">
+<label for="email">メールアドレス</label>
+<input id="email" type="email" autocomplete="email" required>
+<label for="pw">パスワード（6文字以上）</label>
+<input id="pw" type="password" autocomplete="current-password" minlength="6" required>
+<button class="pri" id="authBtn" type="submit">ログイン</button>
+</form>
+<button type="button" class="link" id="forgot">パスワードを忘れた</button>
+<p class="status" id="authMsg" role="status"></p>
+</section>
+
+<!-- パスワード再設定 -->
+<form class="panel" id="resetForm" hidden>
+<h2>新しいパスワード</h2>
+<label for="pw2">新しいパスワード（6文字以上）</label>
+<input id="pw2" type="password" autocomplete="new-password" minlength="6" required>
+<button class="pri" type="submit">変更する</button>
+<p class="status" id="resetMsg" role="status"></p>
+</form>
+
+<!-- アプリ本体 -->
+<main id="app" hidden>
+<label class="shoot" id="shootBtn">写真を撮る・選ぶ<input type="file" id="file" accept="image/*" aria-label="料理の写真を撮る、または選ぶ"></label>
+
+<form class="panel" id="form" hidden>
+<img id="prev" alt="選んだ料理の写真">
+<p class="status" id="aiStatus" role="status"></p>
+<div class="ai" id="aiBox" hidden></div>
+<label for="dish">料理名</label>
+<input id="dish" placeholder="例：スリランカカレー">
+<label for="kcal">推定カロリー（kcal）</label>
+<input id="kcal" type="number" inputmode="numeric" class="kin" placeholder="750">
+<div class="row">
+<div><label for="when">日時</label><input id="when" type="datetime-local"></div>
+<div><label for="shop">お店の名前</label><input id="shop" placeholder="例：〇〇カレー"></div>
+</div>
+<label for="place">場所（住所）</label>
+<input id="place" placeholder="例：福岡県春日市">
+<p class="status" id="gpsNote"></p>
+<div class="btns"><button type="button" class="ghost" id="here">今いる場所を地図用に記録</button></div>
+<label for="comment">コメント</label>
+<textarea id="comment" placeholder="味・量・また行きたい？など"></textarea>
+<button class="pri" id="save" type="submit">記録する</button>
+<div class="btns"><button type="button" class="ghost" id="retry" hidden>AIでもう一度推定</button><button type="button" class="ghost" id="cancel">やめる</button></div>
+</form>
+
+<p class="status" id="saveMsg" role="status"></p>
+<section class="panel" aria-label="記録を探す">
+<div class="row">
+<div><label for="q">キーワードで探す</label><input id="q" type="search" placeholder="料理名・お店・場所・コメント"></div>
+<div><label for="day">日付で探す</label><input id="day" type="date"></div>
+</div>
+<div class="btns"><button type="button" class="ghost" id="clearF">条件をクリア</button></div>
+<p class="status" id="count"></p>
+</section>
+<div id="list"></div>
+<div class="btns" style="justify-content:center"><button type="button" class="ghost" id="logout" hidden>ログアウト</button></div>
+</main>
+
+<p class="note">カロリーはAIによる写真からの推定です。目安としてお使いください。<br><a href="/privacy.html">プライバシーポリシー</a></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/lite.umd.js"></script>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

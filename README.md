@@ -1,0 +1,76 @@
+# たべらんと
+
+料理の写真を撮るだけで、AI が料理名と推定カロリーを出してくれる食事日記アプリです。
+日時・お店・場所・コメントも一緒に記録でき、キーワードや日付で見返せます。
+スマホのホーム画面に追加すると、アプリのように使えます（PWA）。
+
+## しくみ
+
+| 役わり | 使うサービス | 料金 |
+| --- | --- | --- |
+| 画面の配信と AI の呼び出し | Netlify（静的サイト＋Functions） | 無料枠 |
+| ログインと記録・写真の保存 | Supabase（Auth / Database / Storage） | 無料枠 |
+| 写真からのカロリー推定 | Anthropic API（`claude-haiku-5-5`） | 従量課金（1回あたり約0.05円程度） |
+
+- API キーなどの秘密の値は、すべて Netlify の「環境変数」に入れます。コードやチャットには書きません。
+- 記録と写真は「本人だけが見られる」設定で保存されます（`supabase/setup.sql`）。
+- AI 推定は使いすぎ防止のため、1人あたり24時間で50回までにしています（環境変数 `AI_DAILY_LIMIT` で変更可）。
+
+## ファイル
+
+```
+public/                 画面（HTML・CSS・JavaScript・アイコン）
+netlify/functions/      サーバー側の処理
+  analyze.mjs           写真 → 料理名・カロリー（Anthropic API）
+  config.mjs            画面に Supabase の接続先を渡す
+supabase/setup.sql      データベースの初期設定（SQL Editor で1回実行）
+netlify.toml            Netlify の設定
+```
+
+## 公開までの手順（はじめての方向け）
+
+### 1. Supabase（ログインと保存）
+
+1. <https://supabase.com> で「Start your project」→ GitHub でサインイン。
+2. 「New project」を押し、名前を `taberanto`、Region を `Northeast Asia (Tokyo)` にして作成。データベースのパスワードは自動生成のままで OK（メモ不要）。
+3. 左メニューの「SQL Editor」を開き、このリポジトリの `supabase/setup.sql` の中身を全部貼り付けて「Run」。「Success」と出れば完了。
+4. 画面上部の「Connect」または「Project Settings → API Keys」で次の2つを確認（あとで Netlify に貼ります。チャットには貼らないでください）。
+   - Project URL（`https://xxxx.supabase.co`）
+   - Publishable key（`sb_publishable_...`。古い画面では anon public key）
+
+### 2. Anthropic API キー（AI 推定）
+
+1. <https://console.anthropic.com> でアカウントを作成。
+2. 「Billing」でクレジットを購入（最低額で十分です）。
+3. 「Limits」で月の利用上限（例：$5）を設定しておくと安心です。
+4. 「API Keys」→「Create Key」で名前 `taberanto` のキーを作り、表示された `sk-ant-...` をコピー（一度しか表示されません）。
+
+### 3. Netlify（公開）
+
+1. <https://app.netlify.com> に GitHub でサインイン。
+2. 「Add new project」→「Import an existing project」→「GitHub」→ `taberanto` を選択。
+3. 設定はそのまま（`netlify.toml` が読み込まれます）で「Deploy」。
+4. 「Project configuration → Environment variables」で次の3つを追加し、「Deploys → Trigger deploy」で再デプロイ。
+
+   | Key | Value |
+   | --- | --- |
+   | `SUPABASE_URL` | Supabase の Project URL |
+   | `SUPABASE_PUBLISHABLE_KEY` | Supabase の Publishable key |
+   | `ANTHROPIC_API_KEY` | Anthropic の API キー（Secret にチェック） |
+
+5. 「Project configuration → Change project name」で `taberanto` など好きな名前にすると、URL が `https://taberanto.netlify.app` のようになります。
+
+### 4. Supabase にアプリの URL を教える
+
+Supabase の「Authentication → URL Configuration」で「Site URL」に Netlify の URL（例 `https://taberanto.netlify.app`）を入れて保存。
+これで登録確認メールやパスワード再設定メールのリンクがアプリに戻ってきます。
+
+### 5. スマホで使う
+
+- iPhone：Safari で URL を開き、共有ボタン →「ホーム画面に追加」。
+- Android：Chrome で開き、メニュー →「ホーム画面に追加」。
+
+## 今後の予定
+
+- 広告（Google AdSense）：独自ドメインの取得 → AdSense 申請 → 審査通過後に広告枠を追加。
+- ストア公開：Capacitor でアプリ化して App Store / Google Play へ。
