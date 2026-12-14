@@ -76,3 +76,9 @@ Supabase の「Authentication → URL Configuration」で「Site URL」に Netli
 
 - 広告（Google AdSense）：独自ドメインの取得 → AdSense 申請 → 審査通過後に広告枠を追加。
 - ストア公開：Capacitor でアプリ化して App Store / Google Play へ。
+
+## うまく動かないとき
+
+- <https://taberanto.netlify.app/api/health> を開くと、AI のキーや Supabase の設定が入っているかを確認できます（キーの値そのものは表示されません）。
+- Netlify の環境変数を変えたあとは、作り直し（再デプロイ）をしないと反映されません。
+- 環境変数に「Different values」と出ている場合は、Production（本番）の値が正しいかを確認してください。
