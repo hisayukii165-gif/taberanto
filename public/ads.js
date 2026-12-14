@@ -1,4 +1,4 @@
-// Google AdSense の読み込み。ID が Netlify の環境変数に入っているときだけ動く（入っていなければ何もしない）。
+// Google AdSense の広告枠。広告ユニット ID（ADSENSE_SLOT）があるときだけ決めた場所に広告を出す。
 let started = false;
 let ready = null; // 広告の設定（ID が正しいときだけ入る）
 
@@ -11,11 +11,14 @@ export async function initAds(cfg) {
   const client = cfg && cfg.adsenseClient;
   if (!client || !/^ca-pub-\d+$/.test(client)) return;
 
-  const s = document.createElement("script");
-  s.async = true;
-  s.crossOrigin = "anonymous";
-  s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`;
-  document.head.appendChild(s);
+  // ページの <head> にすでに AdSense のコードがあれば、もう一度は読み込まない
+  if (!document.querySelector('script[src*="adsbygoogle.js"]')) {
+    const s = document.createElement("script");
+    s.async = true;
+    s.crossOrigin = "anonymous";
+    s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`;
+    document.head.appendChild(s);
+  }
 
   ready = cfg;
   fillAdSlots();

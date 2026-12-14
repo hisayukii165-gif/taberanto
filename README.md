@@ -75,14 +75,14 @@ Supabase の「Authentication → URL Configuration」で「Site URL」に Netli
 
 ## 広告（Google AdSense）
 
-広告のしくみは組み込み済みです。コードは触らず、Netlify の環境変数を入れるだけで動きます。
+広告のしくみは組み込み済みです。たべらんとのサイト運営者 ID（`ca-pub-1026913505070479`）は各ページの `<head>` と `/ads.txt` に入っています。別の ID に変えるときや広告枠を出すときは、Netlify の環境変数を使います。
 
 | Key | Value | いつ入れる |
 | --- | --- | --- |
-| `ADSENSE_CLIENT` | AdSense の「サイト運営者 ID」（`pub-` で始まる番号。`ca-pub-…` でも可） | AdSense に申し込んだらすぐ |
+| `ADSENSE_CLIENT` | AdSense の「サイト運営者 ID」（`pub-` で始まる番号。`ca-pub-…` でも可） | 任意。別の ID にするときだけ（各 HTML の `<head>` の ID も変える） |
 | `ADSENSE_SLOT` | 広告ユニットの ID（数字だけ） | 任意。入れなければ「自動広告」だけを使う |
 
-- `ADSENSE_CLIENT` を入れて再デプロイすると、`/ads.txt` が自動で作られ、全ページで AdSense のコードが読み込まれます（審査用のサイト確認にも使えます）。
+- `/ads.txt` は ID から自動で作られます。
 - `ADSENSE_SLOT` を入れると、トップページの紹介の下と、記録一覧の下に広告枠が出ます。
 - 審査に向けて、ログイン前に読める紹介文・`guide.html`（使い方とカロリーの目安）・`about.html`（運営者情報とお問い合わせ）・広告について書いた `privacy.html` を用意しています。
 - お問い合わせフォームは Netlify Forms を使います。Netlify の「Forms」で「Enable form detection」を一度押し、次のデプロイから受け付けが始まります。

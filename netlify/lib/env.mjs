@@ -7,10 +7,13 @@ export const supabaseKey = () => pick(
   "SUPABASE_ANON_KEY", "NEXT_PUBLIC_SUPABASE_ANON_KEY",
 );
 
-// Google AdSense。Netlify の環境変数 ADSENSE_CLIENT に「pub-1234…」か「ca-pub-1234…」を入れると広告が有効になる。
+// Google AdSense のサイト運営者 ID。公開してよい値なので、たべらんとの ID をそのまま書いておく。
+// 別の ID を使うときは Netlify の環境変数 ADSENSE_CLIENT に「pub-…」か「ca-pub-…」を入れる。
 // 形が正しくない値は無視する（画面にそのまま埋め込むため）。
+export const DEFAULT_ADSENSE_CLIENT = "ca-pub-1026913505070479";
 export const adsenseClient = () => {
-  const m = pick("ADSENSE_CLIENT", "ADSENSE_PUBLISHER_ID").trim().match(/^(?:ca-)?pub-(\d{10,20})$/);
+  const v = pick("ADSENSE_CLIENT", "ADSENSE_PUBLISHER_ID").trim() || DEFAULT_ADSENSE_CLIENT;
+  const m = v.match(/^(?:ca-)?pub-(\d{10,20})$/);
   return m ? `ca-pub-${m[1]}` : "";
 };
 // 広告ユニットの ID（数字だけ）。空なら「自動広告」だけを使う。
