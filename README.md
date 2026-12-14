@@ -54,8 +54,8 @@ netlify.toml            Netlify の設定
 
    | Key | Value |
    | --- | --- |
-   | `SUPABASE_URL` | Supabase の Project URL |
-   | `SUPABASE_PUBLISHABLE_KEY` | Supabase の Publishable key |
+   | `SUPABASE_URL`（`NEXT_PUBLIC_SUPABASE_URL` でも可） | Supabase の Project URL |
+   | `SUPABASE_PUBLISHABLE_KEY`（`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` でも可） | Supabase の Publishable key |
    | `ANTHROPIC_API_KEY` | Anthropic の API キー（Secret にチェック） |
 
 5. 「Project configuration → Change project name」で `taberanto` など好きな名前にすると、URL が `https://taberanto.netlify.app` のようになります。

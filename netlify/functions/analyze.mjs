@@ -3,6 +3,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
+import { supabaseUrl, supabaseKey } from "../lib/env.mjs";
 
 const MODEL = process.env.AI_MODEL || "claude-haiku-5-5";
 const DAILY_LIMIT = Number(process.env.AI_DAILY_LIMIT || 50); // 1人あたり1日の上限回数
@@ -21,20 +22,16 @@ const client = new Anthropic(); // ANTHROPIC_API_KEY を環境変数から読む
 const json = (body, status = 200) => Response.json(body, { status });
 
 async function getUser(token) {
-  const res = await fetch(`${process.env.SUPABASE_URL}/auth/v1/user`, {
+  const res = await fetch(`${supabaseUrl()}/auth/v1/user`, {
     headers: { Authorization: `Bearer ${token}`, apikey: supabaseKey() },
   });
   if (!res.ok) return null;
   return res.json();
 }
 
-function supabaseKey() {
-  return process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY || "";
-}
-
 // 使いすぎ防止：ai_usage テーブルに1回ずつ記録し、今日の回数を数える（本人の権限で実行）
 async function checkAndCountUsage(token, userId) {
-  const base = `${process.env.SUPABASE_URL}/rest/v1/ai_usage`;
+  const base = `${supabaseUrl()}/rest/v1/ai_usage`;
   const headers = { Authorization: `Bearer ${token}`, apikey: supabaseKey(), "Content-Type": "application/json" };
   const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
   const countRes = await fetch(`${base}?select=id&user_id=eq.${userId}&created_at=gte.${encodeURIComponent(since)}`, {
