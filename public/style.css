@@ -52,3 +52,22 @@ h2 span{color:var(--red)}
 .tabs button[aria-selected=true]{background:var(--pink);color:var(--red);border-color:var(--pink)}
 .link{background:none;border:0;color:var(--red);text-decoration:underline;padding:0;min-height:auto;font-weight:500;margin-top:12px}
 [hidden]{display:none!important}
+.ad-slot{margin:22px 0;min-height:100px;text-align:center}
+.ad-slot::before{content:"広告";display:block;font-size:11px;color:var(--sub);margin-bottom:4px}
+.intro h2{display:block;margin:22px 0 6px;color:var(--red)}
+.intro h2:first-child{margin-top:0}
+.intro p,.intro li,.page p,.page li{font-size:15px}
+.intro ol,.intro ul,.page ul{padding-left:1.3em;margin:6px 0}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:8px 0 0}
+.feat div{background:light-dark(#fdeef1,#3a222a);border-radius:12px;padding:12px}
+.feat b{display:block;color:var(--red)}
+.page{padding-top:24px}
+.page h1{color:var(--red)}
+.page h2{display:block;color:var(--red)}
+.page a,.intro a{color:var(--red)}
+table.kc{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+table.kc th,table.kc td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+table.kc td:last-child,table.kc th:last-child{text-align:right;white-space:nowrap}
+.foot{display:flex;gap:6px 16px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+details{border-bottom:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;font-weight:800}

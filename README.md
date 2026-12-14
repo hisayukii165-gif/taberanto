@@ -24,7 +24,8 @@
 public/                 画面（HTML・CSS・JavaScript・アイコン）
 netlify/functions/      サーバー側の処理
   analyze.mjs           写真 → 料理名・カロリー（Anthropic API）
-  config.mjs            画面に Supabase の接続先を渡す
+  config.mjs            画面に Supabase の接続先と AdSense の ID を渡す
+  ads-txt.mjs           /ads.txt（AdSense の ID から自動で作る）
 supabase/setup.sql      データベースの初期設定（SQL Editor で1回実行）
 netlify.toml            Netlify の設定
 ```
@@ -72,9 +73,22 @@ Supabase の「Authentication → URL Configuration」で「Site URL」に Netli
 - iPhone：Safari で URL を開き、共有ボタン →「ホーム画面に追加」。
 - Android：Chrome で開き、メニュー →「ホーム画面に追加」。
 
+## 広告（Google AdSense）
+
+広告のしくみは組み込み済みです。コードは触らず、Netlify の環境変数を入れるだけで動きます。
+
+| Key | Value | いつ入れる |
+| --- | --- | --- |
+| `ADSENSE_CLIENT` | AdSense の「サイト運営者 ID」（`pub-` で始まる番号。`ca-pub-…` でも可） | AdSense に申し込んだらすぐ |
+| `ADSENSE_SLOT` | 広告ユニットの ID（数字だけ） | 任意。入れなければ「自動広告」だけを使う |
+
+- `ADSENSE_CLIENT` を入れて再デプロイすると、`/ads.txt` が自動で作られ、全ページで AdSense のコードが読み込まれます（審査用のサイト確認にも使えます）。
+- `ADSENSE_SLOT` を入れると、トップページの紹介の下と、記録一覧の下に広告枠が出ます。
+- 審査に向けて、ログイン前に読める紹介文・`guide.html`（使い方とカロリーの目安）・`about.html`（運営者情報とお問い合わせ）・広告について書いた `privacy.html` を用意しています。
+- お問い合わせフォームは Netlify Forms を使います。Netlify の「Forms」で「Enable form detection」を一度押し、次のデプロイから受け付けが始まります。
+
 ## 今後の予定
 
-- 広告（Google AdSense）：独自ドメインの取得 → AdSense 申請 → 審査通過後に広告枠を追加。
 - ストア公開：Capacitor でアプリ化して App Store / Google Play へ。
 
 ## うまく動かないとき

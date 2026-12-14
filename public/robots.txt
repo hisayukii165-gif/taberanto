@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://taberanto.netlify.app/sitemap.xml
