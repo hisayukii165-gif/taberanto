@@ -219,8 +219,10 @@ async function analyze() {
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${session?.access_token || ""}` },
       body: JSON.stringify({ image: await toDataURL(blob), lat: cur?.lat, lng: cur?.lng }),
     });
-    const r = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(r.error || `エラー（${res.status}）`);
+    const text = await res.text();
+    let r = {};
+    try { r = JSON.parse(text); } catch (_) {}
+    if (!res.ok) throw new Error(r.error || `エラー（${res.status}）${text.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 80)}`);
     $("aiStatus").textContent = "AIの推定を入れました。必要なら直してください。";
     if (r.dish && !$("dish").value) $("dish").value = r.dish;
     if (r.kcal != null) $("kcal").value = r.kcal;

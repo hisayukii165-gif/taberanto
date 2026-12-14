@@ -1,5 +1,5 @@
 // オフラインでも画面の枠だけは開けるようにする簡単なサービスワーカー
-const CACHE = "taberanto-v1";
+const CACHE = "taberanto-v2";
 const SHELL = ["/", "/index.html", "/style.css", "/app.js", "/manifest.webmanifest", "/icons/logo.jpg", "/icons/icon-192.png"];
 
 self.addEventListener("install", (e) => {
