@@ -17,9 +17,13 @@ const Meal = z.object({
   place: z.string(),
 });
 
-const client = new Anthropic(); // ANTHROPIC_API_KEY を環境変数から読む
+// キーは前後の空白・改行を取り除いて使う。接続先は Anthropic に固定（ホスティング側が別の接続先を差し込んでも使わない）
+const client = new Anthropic({
+  apiKey: (process.env.ANTHROPIC_API_KEY || "").trim(),
+  baseURL: process.env.AI_BASE_URL || "https://api.anthropic.com",
+});
 
-const json = (body, status = 200) => Response.json(body, { status });
+const json = (body, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
 async function getUser(token) {
   const res = await fetch(`${supabaseUrl()}/auth/v1/user`, {
@@ -50,7 +54,7 @@ export default async (req) => {
 
   const token = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
   const user = token ? await getUser(token) : null;
-  if (!user?.id) return json({ error: "ログインしてください" }, 401);
+  if (!user?.id) return json({ error: "ログインの確認ができませんでした。いったんログアウトして、もう一度ログインしてください", code: "login" }, 401);
 
   let body;
   try { body = await req.json(); } catch { return json({ error: "bad_request" }, 400); }
@@ -99,13 +103,14 @@ export default async (req) => {
     });
   } catch (err) {
     if (err instanceof Anthropic.RateLimitError) return json({ error: "AIが混み合っています。少し待ってからお試しください。" }, 429);
-    if (err instanceof Anthropic.AuthenticationError) return json({ error: "AIのAPIキーが正しくありません（管理者向け）" }, 503);
+    if (err instanceof Anthropic.AuthenticationError) return json({ error: "AIのキーが正しくありません。Netlify の ANTHROPIC_API_KEY を確認してください", code: "anthropic_key" }, 503);
     if (err instanceof Anthropic.APIError) {
       console.error("Anthropic API error", err.status, err.message);
-      return json({ error: "AI推定に失敗しました。もう一度お試しください。" }, 502);
+      const hint = err.status === 400 && /credit/i.test(err.message) ? "（Anthropic のクレジット残高を確認してください）" : "";
+      return json({ error: `AI推定に失敗しました（AI側のエラー ${err.status}）${hint}`, code: "anthropic" }, 502);
     }
     console.error(err);
-    return json({ error: "AI推定に失敗しました。" }, 500);
+    return json({ error: "AI推定に失敗しました（サーバー内のエラー：" + String(err?.message || err).slice(0, 80) + "）", code: "server" }, 500);
   }
 };
 
